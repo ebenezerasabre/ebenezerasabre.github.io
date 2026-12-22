@@ -173,6 +173,8 @@
     .nav nav { display: none; }
     .nav .theme { margin-left: auto; }
     .hero { padding-top: 32px; }
+    .hero .portrait { max-width: 200px; aspect-ratio: 1 / 1; border-radius: 50%; }
+    .hero .portrait img { transform: scale(2.1); transform-origin: 44% 28%; }
     .feature, .card, .pub, .item { padding: 20px; }
     .gallery, .gallery.two { grid-template-columns: 1fr; }
     .gallery .wide { grid-column: auto; }
@@ -313,7 +315,7 @@
       </article>
 
       <article class="project">
-        <h3>More firmware</h3>
+        <h3>More projects</h3>
         <div class="cards" style="margin-top:18px">
           <div class="card">
             <span class="tag">nRF52 · BLE</span>
