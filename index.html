@@ -130,13 +130,17 @@
   .card .tag { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; color: var(--accent-2); }
 
   /* publications */
-  .pubs { display: grid; gap: 14px; }
-  .pub { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; }
-  .pub h3 { font-size: 18px; line-height: 1.35; }
+  .pubs { list-style: none; display: grid; gap: 12px; }
+  .pub { display: grid; grid-template-columns: 64px 1fr; gap: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 24px; }
+  .pub .year { font-family: var(--mono); font-size: 14px; color: var(--accent); padding-top: 2px; }
+  .pub h3 { font-size: 17px; line-height: 1.4; font-weight: 600; }
+  .pub h3 a { color: var(--ink); }
+  .pub h3 a:hover { color: var(--accent); }
+  .pub .first { display: inline-block; vertical-align: 2px; margin-left: 6px; font-family: var(--mono); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; color: var(--on-accent); background: var(--accent); white-space: nowrap; }
   .pub .auth { margin-top: 6px; font-size: 15px; }
   .pub .auth b { color: var(--ink); font-weight: 600; }
-  .pub .venue { margin-top: 4px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
-  .pub p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .pub .venue { margin-top: 3px; font-size: 14px; color: var(--muted); }
+  .pub .note { margin-top: 8px; font-size: 14.5px; color: var(--muted); }
 
   /* experience */
   .timeline { display: grid; gap: 16px; }
@@ -176,6 +180,7 @@
     .hero .portrait { max-width: 200px; aspect-ratio: 1 / 1; border-radius: 50%; }
     .hero .portrait img { transform: scale(2.1); transform-origin: 44% 28%; }
     .feature, .card, .pub, .item { padding: 20px; }
+    .pub { grid-template-columns: 1fr; gap: 4px; }
     .gallery, .gallery.two { grid-template-columns: 1fr; }
     .gallery .wide { grid-column: auto; }
     .gallery .wide img { aspect-ratio: 4 / 3; }
@@ -190,8 +195,8 @@
     <nav aria-label="Sections">
       <a href="#embstack">EmbStack</a>
       <a href="#projects">Projects</a>
-      <a href="#publications">Publications</a>
       <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="theme" type="button" id="theme" aria-label="Switch light/dark theme">
@@ -320,7 +325,7 @@
           <div class="card">
             <span class="tag">nRF52 · BLE</span>
             <h3>Underwater muscle-signal wearable</h3>
-            <p>Real-time, low-latency firmware on nRF52 MCUs for wearable muscle-signal acquisition in underwater applications, with on-board signal processing and BLE data transmission.</p>
+            <p>Real-time, low-latency firmware on nRF52 MCUs for wearable muscle-signal acquisition in underwater applications, with on-board signal processing and BLE data transmission. Related papers: <a href="#publications">IEEE EMBC 2023 and Frontiers in Electronics</a>.</p>
           </div>
           <div class="card">
             <span class="tag">STM32 · FreeRTOS · DMA</span>
@@ -349,31 +354,6 @@
           </div>
         </div>
       </article>
-    </div>
-  </section>
-
-  <!-- ═══ PUBLICATIONS ═══ -->
-  <section id="publications">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Publications</span>
-        <h2>Research</h2>
-        <p class="lead">Co-authored IEEE work on wearable bioimpedance and ECG systems. Full list on <a href="https://scholar.google.com/citations?user=tubELSkAAAAJ&amp;hl=en">Google Scholar</a>.</p>
-      </div>
-      <div class="pubs">
-        <div class="pub">
-          <h3>Performance Validation of a Multi-Channel Wearable Bioimpedance Spectroscopy-and-ECG Device (BED) for In-Home Heart-Failure Monitoring</h3>
-          <p class="auth"><b>Ebenezer Asabre</b>, Abu Bony Amin</p>
-          <p class="venue">IEEE BSN 2026 · Portugal · <a href="https://openreview.net/forum?id=3O5sQiCzBw">OpenReview</a></p>
-          <p>A wearable that acquires three channels of transthoracic bioimpedance spectroscopy with single-lead ECG, encrypts the data and streams it to the cloud. Validated in 20 healthy adult males against a bench-grade impedance analyzer: 3.9 % mean absolute percentage error on |Z|, and the extracellular-fluid marker R₀ recovered to within 4 %.</p>
-        </div>
-        <div class="pub">
-          <h3>Design of a Wearable Three-Channel Transthoracic Bioimpedance Spectroscopy Front-End with Synchronized ECG Acquisition</h3>
-          <p class="auth">Abu Bony Amin, <b>Ebenezer Asabre</b>, Yeonsik Noh</p>
-          <p class="venue">Presented in South Korea · preprint on <a href="https://engrxiv.org/preprint/view/7501">engrXiv</a></p>
-          <p>A portable three-channel bioimpedance front-end — DDS excitation, single-supply analog conditioning, a Tietze-type VCCS, multiplexed tetrapolar electrodes, lead-off detection, gain/phase detection and an ECG front end — measuring 100 frequencies from 1 kHz to 1 MHz with synchronized ECG. Supported by the NIH (NHLBI).</p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -436,6 +416,60 @@
           <dd>Altium Designer · schematic &amp; PCB layout · mixed-signal design · analog front ends · board bring-up · JTAG/SWD · oscilloscopes · logic analyzers · impedance analyzers · MATLAB · Git</dd>
         </dl>
       </div>
+    </div>
+  </section>
+
+  <!-- ═══ PUBLICATIONS ═══ -->
+  <section id="publications">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Publications</span>
+        <h2>Research</h2>
+        <p class="lead">Five papers on wearable bioimpedance, ECG and musculoskeletal monitoring — one as first author. Also on <a href="https://scholar.google.com/citations?user=tubELSkAAAAJ&amp;hl=en">Google Scholar</a>.</p>
+      </div>
+      <ol class="pubs">
+        <li class="pub">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=tubELSkAAAAJ&amp;citation_for_view=tubELSkAAAAJ:2osOgNQ5qMEC">Performance Validation of a Multi-Channel Wearable Bioimpedance Spectroscopy-and-ECG Device (BED) for In-Home Heart-Failure Monitoring</a> <span class="first">First author</span></h3>
+            <p class="auth"><b>Ebenezer Asabre</b>, Abu Bony Amin, Yeonsik Noh</p>
+            <p class="venue">IEEE-EMBS International Conference on Body Sensor Networks (BSN) 2026 · Portugal · <a href="https://openreview.net/forum?id=3O5sQiCzBw">OpenReview</a></p>
+            <p class="note">Three-channel transthoracic bioimpedance spectroscopy with single-lead ECG, validated in 20 healthy adult males against a bench impedance analyzer: 3.9 % error on |Z|, extracellular-fluid marker R₀ within 4 %.</p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="year">2026</span>
+          <div>
+            <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=tubELSkAAAAJ&amp;citation_for_view=tubELSkAAAAJ:9yKSN-GCB0IC">Design of a Wearable Three-Channel Transthoracic Bioimpedance Spectroscopy Front-End with Synchronized ECG Acquisition</a></h3>
+            <p class="auth">Abu Bony Amin, <b>Ebenezer Asabre</b>, Yeonsik Noh</p>
+            <p class="venue">Presented in South Korea · preprint on <a href="https://engrxiv.org/preprint/view/7501">Engineering Archive (engrXiv)</a></p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="year">2025</span>
+          <div>
+            <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=tubELSkAAAAJ&amp;citation_for_view=tubELSkAAAAJ:d1gkVwhDpl0C">Quantitative Musculoskeletal Monitoring and Analysis in Aquatic Rehabilitation</a></h3>
+            <p class="auth">Abu Bony Amin, <b>Ebenezer Asabre</b>, Sina Razaghi, Yeonsik Noh</p>
+            <p class="venue">Frontiers in Electronics, vol. 6, 1566899 · Frontiers Media</p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="year">2023</span>
+          <div>
+            <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=tubELSkAAAAJ&amp;citation_for_view=tubELSkAAAAJ:u-x6o8ySG0sC">A New Technique to Estimate the Cole Model for Bio-Impedance Spectroscopy with the High-Frequency Characteristics Estimation</a></h3>
+            <p class="auth">Sina Razaghi, <b>Ebenezer Asabre</b>, Abu Bony Amin, Yeonsik Noh</p>
+            <p class="venue">2023 IEEE 19th International Conference on Body Sensor Networks (BSN)</p>
+          </div>
+        </li>
+        <li class="pub">
+          <span class="year">2023</span>
+          <div>
+            <h3><a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=tubELSkAAAAJ&amp;citation_for_view=tubELSkAAAAJ:u5HHmVD_uO8C">Feasibility Testing of Wearable Device for Musculoskeletal Monitoring during Aquatic Therapy and Rehabilitation</a></h3>
+            <p class="auth">Abu Bony Amin, <b>Ebenezer Asabre</b>, Akshat Sahay, Sina Razaghi, Yeonsik Noh</p>
+            <p class="venue">2023 45th Annual International Conference of the IEEE Engineering in Medicine &amp; Biology Society (EMBC)</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
