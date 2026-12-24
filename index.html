@@ -320,6 +320,30 @@
       </article>
 
       <article class="project">
+        <div class="top">
+          <div>
+            <h3><a href="https://github.com/ebenezerasabre/automatic-pcb-tester">Automatic PCB tester</a></h3>
+            <p class="meta">BEng thesis, 2019 · Arduino Mega 2560 (ATmega2560) · stepper motors · probe · LCD</p>
+            <ul>
+              <li>A bench device for quality control of assembled circuit boards: a stepper-driven gantry moves a probe to each test point, injects a test signal and measures the voltage there.</li>
+              <li>Built with a classmate who designed the hardware; I wrote the firmware.</li>
+            </ul>
+          </div>
+          <div>
+            <ul>
+              <li>Firmware: keypad and LCD operator interface, control of three stepper motors with limit switches, raising and lowering the probe, test-signal generation, voltage-divider range selection and ADC sampling.</li>
+              <li>Computes signal parameters such as mean and RMS voltage and checks them against the limits for each test point.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="gallery">
+          <figure><a href="img/pcbt-render.webp"><img src="img/pcbt-render.webp" width="1600" height="900" loading="lazy" alt="3D render of the PCB tester: a gantry with a probe above the board bed, with keypad, LCD and start button on the front."></a><figcaption>The device design</figcaption></figure>
+          <figure><a href="img/pcbt-prototype.webp"><img src="img/pcbt-prototype.webp" width="1280" height="960" loading="lazy" alt="Breadboard prototype: an Arduino Mega 2560 and a 16×2 LCD reading 'mean Vol = 3.23, RMS = 3.23'."></a><figcaption>Firmware prototype measuring mean and RMS</figcaption></figure>
+          <figure><a href="img/pcbt-diagram.webp"><img src="img/pcbt-diagram.webp" width="1600" height="859" loading="lazy" alt="Block diagram: probe, voltage divider, amplifier and ADC into the control unit, which drives three stepper motors, limit switches, keypad, LCD, a DAC and power amplifier, and a speaker."></a><figcaption>Block diagram</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="project">
         <h3>More projects</h3>
         <div class="cards" style="margin-top:18px">
           <div class="card">
@@ -388,7 +412,10 @@
           <div>
             <h3>BEng, Electrical &amp; Electronics Engineering</h3>
             <p class="org">Kazan State Power Engineering University, Russia</p>
-            <ul><li>Ghana Government Scholarship Award recipient.</li></ul>
+            <ul>
+              <li>Thesis: Development of a Device for Testing Printed Circuit Boards with Mounted Electronic Components — <a href="https://github.com/ebenezerasabre/automatic-pcb-tester">firmware for an automatic PCB tester</a>.</li>
+              <li>Ghana Government Scholarship Award recipient.</li>
+            </ul>
           </div>
         </div>
       </div>
